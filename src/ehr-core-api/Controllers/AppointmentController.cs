@@ -152,13 +152,14 @@ namespace EHRCoreAPI.Controllers
             }
 
             CreateAppointmentStatus createAppointment = await _appointmentService.AddAppointmentAsync(createAppointmentDTO);
-            if (createAppointment.NewAppointment == null)
-            {
-                throw new ArgumentException("New appointment is null");
-            }
+            
             if (!createAppointment.WasSuccessful)
             {
                 return BadRequest(createAppointment.Message);
+            }
+            if (createAppointment.NewAppointment == null)
+            {
+                throw new ArgumentException("New appointment is null");
             }
             ReturnAppointmentDTO submittedAppointment = createAppointment.NewAppointment.ToReturnDTO(createAppointment.NewAppointment.Patient.ToPatientSummary(),
                                                         createAppointment.NewAppointment.Clinician.ToClinicianSummary());
